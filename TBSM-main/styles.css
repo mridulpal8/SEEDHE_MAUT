@@ -165,9 +165,53 @@ body {
     padding: 20px;
 }
 
+.site-footer {
+    width: 100%;
+    padding: 20px 0;
+    background: rgba(10, 10, 10, 0.95);
+    text-align: center;
+    margin-top: 20px;
+}
+
+.social-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.social-link:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.social-link i {
+    font-size: 1rem;
+}
+
 .player-header {
     text-align: center;
     margin-bottom: 20px;
+}
+
+.player-header {
+    margin-top: 90px;
 }
 
 .music-card {
@@ -239,6 +283,68 @@ body {
     text-align: center;
     margin: 15px 0;
     font-family: 'Montserrat', sans-serif;
+}
+
+.instagram-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+    width: 100%;
+}
+
+.instagram-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #8b0000;
+    color: #ffffff;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.instagram-badge i {
+    font-size: 1.2rem;
+}
+
+.instagram-input-wrap {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.instagram-input-wrap input {
+    padding: 10px 14px;
+    border: 1px solid #333333;
+    border-radius: 999px;
+    background: #121212;
+    color: #ffffff;
+    outline: none;
+    min-width: 180px;
+}
+
+.instagram-input-wrap input::placeholder {
+    color: #888888;
+}
+
+.instagram-input-wrap button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 999px;
+    background: #ff0000;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.instagram-input-wrap button:hover {
+    background: #c70000;
 }
 
 .control-buttons {
@@ -333,277 +439,27 @@ body {
     border-left: 4px solid #FF0000;
 }
 
-/* Social Card Styles */
-.social-card {
-    position: relative;
-    width: 200px;
-    height: 200px;
-    background: lightgrey;
-    border-radius: 30px;
-    overflow: hidden;
-    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-    transition: all 1s ease-in-out;
-    border: 2px solid rgb(255, 255, 255);
-    margin: 20px auto 0;
-}
-
-.social-card .background {
-    position: absolute;
-    inset: 0;
-    background-color: #4158D0;
-    background-image: linear-gradient(43deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%);
-}
-
-.social-card .social-logo {
-    position: absolute;
-    right: 50%;
-    bottom: 50%;
-    transform: translate(50%, 50%);
-    transition: all 0.6s ease-in-out;
-    font-size: 1.3em;
-    font-weight: 600;
-    color: #ffffff;
-    letter-spacing: 3px;
-    font-family: 'Montserrat', sans-serif;
-}
-
-.social-card .icon {
-    display: inline-block;
-    width: 20px;
-    height: 20px;
-}
-
-.social-card .svg {
-    fill: rgba(255, 255, 255, 0.797);
-    width: 100%;
-    transition: all 0.5s ease-in-out;
-}
-
-.social-card .box {
-    position: absolute;
-    padding: 10px;
-    text-align: right;
-    background: rgba(255, 255, 255, 0.389);
-    border-top: 2px solid rgb(255, 255, 255);
-    border-right: 1px solid white;
-    border-radius: 10% 13% 42% 0%/10% 12% 75% 0%;
-    box-shadow: rgba(100, 100, 111, 0.364) -7px 7px 29px 0px;
-    transform-origin: bottom left;
-    transition: all 1s ease-in-out;
-}
-
-.social-card .box::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    opacity: 0;
-    transition: all 0.5s ease-in-out;
-}
-
-.social-card .box:hover .svg {
-    fill: white;
-}
-
-.social-card .box1 {
-    width: 70%;
-    height: 70%;
-    bottom: -70%;
-    left: -70%;
-}
-
-.social-card .box1::before {
-    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #ff53d4 60%, #62c2fe 90%);
-}
-
-.social-card .box1:hover::before {
-    opacity: 1;
-}
-
-.social-card .box1:hover .icon .svg {
-    filter: drop-shadow(0 0 5px white);
-}
-
-.social-card .box2 {
-    width: 50%;
-    height: 50%;
-    bottom: -50%;
-    left: -50%;
-    transition-delay: 0.2s;
-}
-
-.social-card .box2::before {
-    background: radial-gradient(circle at 30% 107%, #91e9ff 0%, #00ACEE 90%);
-}
-
-.social-card .box2:hover::before {
-    opacity: 1;
-}
-
-.social-card .box2:hover .icon .svg {
-    filter: drop-shadow(0 0 5px white);
-}
-
-.social-card .box3 {
-    width: 30%;
-    height: 30%;
-    bottom: -30%;
-    left: -30%;
-    transition-delay: 0.4s;
-}
-
-.social-card .box3::before {
-    background: radial-gradient(circle at 30% 107%, #ffffff 0%, #000000 90%);
-}
-
-.social-card .box3:hover::before {
-    opacity: 1;
-}
-
-.social-card .box3:hover .icon .svg {
-    filter: drop-shadow(0 0 5px white);
-}
-
-.social-card:hover {
-    transform: scale(1.1);
-}
-
-.social-card:hover .box {
-    bottom: -1px;
-    left: -1px;
-}
-
-.social-card:hover .social-logo {
-    transform: translate(70px, -52px);
-    letter-spacing: 0px;
-}
-
-.social-card .social-listener-count {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.9em;
-    color: rgba(255, 255, 255, 0.9);
-    font-weight: 500;
-    transition: all 0.5s ease-in-out;
-    font-family: 'Montserrat', sans-serif;
-}
-
-.social-card:hover .social-listener-count {
-    color: #ffffff;
-    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
-}
-
-.update-card {
-    width: 200px; /* Smaller width for a sidebar feel */
-    height: 150px; /* Compact height */
-    background: #000000;
-    position: fixed;
-    top: 20px; /* Near the top */
-    right: 20px; /* On the right side */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    border-radius: 10px; /* Smaller radius for a compact look */
-    z-index: 1000;
-    box-shadow: 0 0 15px rgba(139, 0, 0, 0.5);
-}
-
-.update-card h2 {
-    z-index: 1;
-    color: #FF0000;
-    font-size: 1.2em; /* Smaller heading */
-    font-family: 'Montserrat', sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.update-card p {
-    z-index: 1;
-    color: #ffffff;
-    font-size: 0.9em;
-    font-family: 'Roboto', sans-serif;
-    text-align: center;
-    padding: 0 10px;
-    margin: 5px 0;
-}
-
-.update-card a.update-link {
-    z-index: 1;
-    color: #000000;
-    background: #FF0000;
-    padding: 5px 10px; /* Smaller button */
-    border-radius: 5px;
-    text-decoration: none;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: bold;
-    font-size: 0.9em;
-    transition: all 0.3s ease;
-}
-
-.update-card a.update-link:hover {
-    background: #8B0000;
-    color: #ffffff;
-}
-
-.update-card::before {
-    content: '';
-    position: absolute;
-    width: 80px; /* Adjusted for smaller size */
-    background-image: linear-gradient(180deg, #FF0000, #8B0000);
-    height: 140%;
-    animation: rotBGimg 4s linear infinite;
-    transition: all 0.2s linear;
-}
-
-.update-card::after {
-    content: '';
-    position: absolute;
-    background: #000000;
-    inset: 3px; /* Thinner border for compactness */
-    border-radius: 7px; /* Matches smaller outer radius */
-}
-
 @keyframes rotBGimg {
-    from {
-        transform: rotate(0deg);
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
     }
-    to {
-        transform: rotate(360deg);
-    }
-}
 
-@media (max-width: 480px) {
-    .logo { width: 150px; height: 150px; }
-    .logo.moved { transform: translateY(-10vh); }
-    .start-btn { width: 150px; height: 60px; }
-    .start-btn span { font-size: 12px; }
-    .player-wrapper { width: 95%; flex-direction: column; }
-    .album-sidebar { width: 100%; border-radius: 20px 20px 0 0; max-height: 200px; }
-    .player-container { border-radius: 0 0 20px 20px; padding: 15px; }
-    .album-art { width: 200px; height: 200px; }
-    .track-info h2 { font-size: 20px; }
-    .control-btn { width: 40px; height: 40px; }
-    .play-pause { width: 50px; height: 50px; }
-    .social-card { width: 180px; height: 180px; }
-    .update-card {
-        width: 150px; /* Even smaller on mobile */
-        height: 120px;
-        right: 10px;
-        top: 10px;
-    }
-    .update-card h2 {
-        font-size: 1em;
-    }
-    .update-card p {
-        font-size: 0.8em;
-        padding: 0 8px;
-    }
-    .update-card a.update-link {
-        font-size: 0.8em;
-        padding: 4px 8px;
-    }
-}
+    @media (max-width: 480px) {
+        .logo { width: 150px; height: 150px; }
+        .logo.moved { transform: translateY(-10vh); }
+        .start-btn { width: 150px; height: 60px; }
+        .start-btn span { font-size: 12px; }
+        .player-wrapper { width: 95%; flex-direction: column; }
+        .album-sidebar { width: 100%; border-radius: 20px 20px 0 0; max-height: 200px; }
+        .player-container { border-radius: 0 0 20px 20px; padding: 15px; }
+        .album-art { width: 200px; height: 200px; }
+        .track-info h2 { font-size: 20px; }
+        .control-btn { width: 40px; height: 40px; }
+        .play-pause { width: 50px; height: 50px; }
+        .instagram-section { flex-direction: column; }
+        .instagram-input-wrap { width: 100%; justify-content: center; }
+        .instagram-input-wrap input { min-width: 100%; max-width: 380px; }

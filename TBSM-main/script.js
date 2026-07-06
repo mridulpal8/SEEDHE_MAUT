@@ -21,7 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const albumListEl = document.getElementById('albumList');
     const currentAlbumTitle = document.getElementById('currentAlbumTitle');
     const listenerCountEl = document.getElementById('listenerCount');
-    const socialListenerCountEl = document.getElementById('socialListenerCount');
 
     // State
     let isPlaying = false;
@@ -171,7 +170,6 @@ document.addEventListener('DOMContentLoaded', () => {
         fakeListeners += Math.floor(Math.random() * 3) - 1;
         fakeListeners = Math.max(10, Math.min(100, fakeListeners));
         listenerCountEl.textContent = fakeListeners;
-        socialListenerCountEl.textContent = fakeListeners;
     }
     setInterval(updateListenerCount, 5000);
 
