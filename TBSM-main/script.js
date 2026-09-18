@@ -626,6 +626,85 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 4500);
 
     // ==========================================================================
+    // Mobile Bottom Navigation Handlers (Spotify Mobile UX)
+    // ==========================================================================
+    const mobBtnPlayer = document.getElementById('mobBtnPlayer');
+    const mobBtnLyrics = document.getElementById('mobBtnLyrics');
+    const mobBtnQueue = document.getElementById('mobBtnQueue');
+    const mobBtnAlbums = document.getElementById('mobBtnAlbums');
+    const panelAlbums = document.getElementById('panelAlbums');
+    const panelQueue = document.getElementById('panelQueue');
+    const closeQueueBtn = document.getElementById('closeQueueBtn');
+    const closeAlbumsBtn = document.getElementById('closeAlbumsBtn');
+
+    function setMobileActiveNav(activeBtn) {
+        [mobBtnPlayer, mobBtnLyrics, mobBtnQueue, mobBtnAlbums].forEach(btn => {
+            if (btn) btn.classList.remove('active');
+        });
+        if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    function closeMobileDrawers() {
+        if (panelAlbums) panelAlbums.classList.remove('mobile-active');
+        if (panelQueue) panelQueue.classList.remove('mobile-active');
+    }
+
+    if (mobBtnPlayer) {
+        mobBtnPlayer.addEventListener('click', () => {
+            closeMobileDrawers();
+            setView('art');
+            setMobileActiveNav(mobBtnPlayer);
+        });
+    }
+
+    if (mobBtnLyrics) {
+        mobBtnLyrics.addEventListener('click', () => {
+            closeMobileDrawers();
+            setView('lyrics');
+            setMobileActiveNav(mobBtnLyrics);
+        });
+    }
+
+    if (mobBtnQueue) {
+        mobBtnQueue.addEventListener('click', () => {
+            if (panelAlbums) panelAlbums.classList.remove('mobile-active');
+            if (panelQueue) panelQueue.classList.add('mobile-active');
+            setMobileActiveNav(mobBtnQueue);
+        });
+    }
+
+    if (mobBtnAlbums) {
+        mobBtnAlbums.addEventListener('click', () => {
+            if (panelQueue) panelQueue.classList.remove('mobile-active');
+            if (panelAlbums) panelAlbums.classList.add('mobile-active');
+            setMobileActiveNav(mobBtnAlbums);
+        });
+    }
+
+    if (closeQueueBtn) {
+        closeQueueBtn.addEventListener('click', () => {
+            closeMobileDrawers();
+            setMobileActiveNav(stageViewLyrics.style.display !== 'none' ? mobBtnLyrics : mobBtnPlayer);
+        });
+    }
+
+    if (closeAlbumsBtn) {
+        closeAlbumsBtn.addEventListener('click', () => {
+            closeMobileDrawers();
+            setMobileActiveNav(stageViewLyrics.style.display !== 'none' ? mobBtnLyrics : mobBtnPlayer);
+        });
+    }
+
+    // When an album or track is selected on mobile, auto-close drawer to view player
+    const origFilterAndRender = filterAndRenderPlaylist;
+    playlistEl.addEventListener('click', (e) => {
+        if (window.innerWidth <= 900 && e.target.closest('li')) {
+            closeMobileDrawers();
+            setMobileActiveNav(stageViewLyrics.style.display !== 'none' ? mobBtnLyrics : mobBtnPlayer);
+        }
+    });
+
+    // ==========================================================================
     // Initialize Player
     // ==========================================================================
     audioPlayer.volume = 0.75;

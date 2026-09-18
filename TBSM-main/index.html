@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#08080a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>TBSM4L — Seedhe Maut Official Player</title>
     <link rel="icon" type="image/png" href="images/seedhe-maut-logo.png">
     <!-- Google Fonts -->
@@ -14,21 +17,38 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="ambient-glow"></div>
+    <!-- Animated Ambient Glowing Orbs -->
+    <div class="ambient-glow">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
 
     <!-- Top App Navigation -->
     <header class="top-nav">
         <div class="nav-brand">
-            <img src="images/seedhe-maut-logo.png" alt="Seedhe Maut Logo" class="brand-logo">
+            <div class="brand-logo-wrap">
+                <img src="images/seedhe-maut-logo.png" alt="Seedhe Maut Logo" class="brand-logo">
+                <span class="logo-pulse-ring"></span>
+            </div>
             <div class="brand-text">
-                <span class="brand-title">SEEDHE MAUT</span>
-                <span class="brand-badge">TBSM4L</span>
+                <div class="brand-title-row">
+                    <span class="brand-title">SEEDHE MAUT</span>
+                    <span class="brand-badge">TBSM4L</span>
+                </div>
+                <!-- Creator Credit prominently placed with Seedhe Maut -->
+                <div class="creator-header-credit">
+                    <span class="credit-by">By</span>
+                    <a href="https://instagram.com/mridul_pal_8" target="_blank" rel="noopener noreferrer" class="creator-pill" title="Instagram: @mridul_pal_8">
+                        <i class="fab fa-instagram"></i> Mridul Pal
+                    </a>
+                </div>
             </div>
         </div>
 
         <div class="nav-search">
             <i class="fas fa-search search-icon"></i>
-            <input type="search" id="searchInput" placeholder="Search track or feature (KR$NA, Stan, Faris...)" autocomplete="off">
+            <input type="search" id="searchInput" placeholder="Search song or artist (KR$NA, Stan, Faris...)" autocomplete="off">
             <button id="clearSearch" class="clear-search-btn" aria-label="Clear Search" style="display: none;">
                 <i class="fas fa-times"></i>
             </button>
@@ -37,7 +57,7 @@
         <div class="nav-actions">
             <div class="live-status-pill">
                 <span class="live-pulse"></span>
-                <span id="listenerCount">42</span> listening now
+                <span id="listenerCount">42</span> listening
             </div>
             <button id="shortcutsBtn" class="nav-icon-btn" title="Keyboard Shortcuts" aria-label="Keyboard Shortcuts">
                 <i class="fas fa-keyboard"></i>
@@ -47,17 +67,18 @@
 
     <!-- Main Player Dashboard -->
     <main class="app-dashboard">
-        <!-- Sidebar: Albums & Navigation -->
-        <aside class="sidebar-panel">
+        <!-- Sidebar: Albums & Discography -->
+        <aside class="sidebar-panel" id="panelAlbums">
             <div class="sidebar-header">
                 <h3><i class="fas fa-compact-disc"></i> Discography</h3>
+                <span class="mobile-close-tab" id="closeAlbumsBtn"><i class="fas fa-times"></i></span>
             </div>
             <ul id="albumList" class="album-list">
                 <!-- Dynamically populated -->
             </ul>
 
             <div class="sidebar-footer">
-                <p class="creator-tag">Crafted for DHH by Mridul</p>
+                <p class="creator-tag">Crafted for DHH by Mridul Pal</p>
                 <div class="social-pills">
                     <a href="https://instagram.com/mridul_pal_8" target="_blank" rel="noopener noreferrer" class="social-pill" title="Instagram">
                         <i class="fab fa-instagram"></i>
@@ -71,9 +92,9 @@
             </div>
         </aside>
 
-        <!-- Center Stage: Player & Live Lyrics -->
-        <section class="player-stage">
-            <!-- Mode Switcher (Art vs Lyrics) -->
+        <!-- Center Stage: Player & Live Synchronized Lyrics -->
+        <section class="player-stage" id="panelPlayer">
+            <!-- Mode Switcher (Cover Art vs Lyrics) -->
             <div class="view-switch-tabs">
                 <button class="switch-tab active" id="tabArt" aria-label="Show Album Art">
                     <i class="fas fa-record-vinyl"></i> Cover Art
@@ -83,13 +104,20 @@
                 </button>
             </div>
 
-            <!-- Cover Art View -->
+            <!-- Cover Art View with Vinyl Animation -->
             <div class="stage-view-art" id="stageViewArt">
                 <div class="art-visual-wrapper">
-                    <div class="vinyl-disc" id="vinylDisc"></div>
+                    <div class="vinyl-disc" id="vinylDisc">
+                        <div class="vinyl-center-art">
+                            <img src="images/seedhe-maut-logo.png" alt="Vinyl Center">
+                        </div>
+                    </div>
                     <div class="album-art-card">
                         <img src="images/nanchaku-art.png" alt="Cover Art" id="albumArt" class="art-img">
+                        <!-- Multi-bar Equalizer Visualizer -->
                         <div class="playing-overlay-bars" id="visualizerBars">
+                            <span class="v-bar"></span>
+                            <span class="v-bar"></span>
                             <span class="v-bar"></span>
                             <span class="v-bar"></span>
                             <span class="v-bar"></span>
@@ -100,13 +128,13 @@
                 </div>
             </div>
 
-            <!-- Live Lyrics View -->
+            <!-- Live Synchronized Lyrics View (Spotify / Apple Music style) -->
             <div class="stage-view-lyrics" id="stageViewLyrics" style="display: none;">
                 <div class="lyrics-header-bar">
-                    <span class="lyrics-hint"><i class="fas fa-info-circle"></i> Click any line to jump to that bar</span>
+                    <span class="lyrics-hint"><i class="fas fa-bolt"></i> Tap any line to jump to that bar</span>
                 </div>
                 <div class="lyrics-scroll-box" id="lyricsBox">
-                    <!-- Populated dynamically with live highlighted lines -->
+                    <!-- Populated dynamically with real-time highlighted lines -->
                 </div>
             </div>
 
@@ -120,7 +148,7 @@
                     <span id="albumBadge" class="album-badge">Lunch Break</span>
                 </div>
 
-                <!-- Scrubber / Timeline -->
+                <!-- Interactive Scrubber / Timeline -->
                 <div class="scrubber-wrapper">
                     <div class="progress-bar-container" id="progressBar">
                         <div class="progress-fill" id="progress">
@@ -133,7 +161,7 @@
                     </div>
                 </div>
 
-                <!-- Primary Controls -->
+                <!-- Primary Playback Controls -->
                 <div class="playback-controls">
                     <button id="shuffleBtn" class="action-btn" title="Shuffle (S)" aria-label="Shuffle">
                         <i class="fas fa-shuffle"></i>
@@ -171,18 +199,39 @@
         </section>
 
         <!-- Right Panel: Queue / Tracklist -->
-        <section class="queue-panel">
+        <section class="queue-panel" id="panelQueue">
             <div class="queue-header">
                 <div class="queue-title-wrap">
                     <h3 id="currentAlbumTitle">All Tracks</h3>
-                    <span id="queueCount" class="queue-counter">37 songs</span>
+                    <span id="queueCount" class="queue-counter">38 songs</span>
                 </div>
+                <span class="mobile-close-tab" id="closeQueueBtn"><i class="fas fa-times"></i></span>
             </div>
             <ul id="playlist" class="playlist-items">
                 <!-- Dynamically generated tracks -->
             </ul>
         </section>
     </main>
+
+    <!-- Mobile Bottom App Bar (Spotify Mobile style) -->
+    <nav class="mobile-bottom-nav">
+        <button class="mobile-nav-item active" id="mobBtnPlayer">
+            <i class="fas fa-music"></i>
+            <span>Player</span>
+        </button>
+        <button class="mobile-nav-item" id="mobBtnLyrics">
+            <i class="fas fa-quote-right"></i>
+            <span>Lyrics</span>
+        </button>
+        <button class="mobile-nav-item" id="mobBtnQueue">
+            <i class="fas fa-list-ul"></i>
+            <span>Songs</span>
+        </button>
+        <button class="mobile-nav-item" id="mobBtnAlbums">
+            <i class="fas fa-compact-disc"></i>
+            <span>Albums</span>
+        </button>
+    </nav>
 
     <!-- Keyboard Shortcuts Modal -->
     <div class="modal-backdrop" id="shortcutsModal">
