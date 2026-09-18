@@ -1,0 +1,12 @@
+{
+  "name": "tbsm4l",
+  "version": "1.0.0",
+  "description": "TBSM4L - Seedhe Maut Music Player with Live Synchronized Lyrics",
+  "homepage": "https://mridulpal8.github.io/SEEDHE_MAUT/",
+  "scripts": {
+    "deploy": "gh-pages -d TBSM-main"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}

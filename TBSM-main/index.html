@@ -3,79 +3,212 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TBSM4L</title>
+    <title>TBSM4L — Seedhe Maut Official Player</title>
+    <link rel="icon" type="image/png" href="images/seedhe-maut-logo.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="intro-container">
-        <img src="images/seedhe-maut-logo.png" alt="Seedhe Maut Logo" class="logo" id="logo">
-        <button class="start-btn" id="startBtn">
-            <span>START</span>
-        </button>
-    </div>
+    <div class="ambient-glow"></div>
 
-    <div class="player-wrapper" id="playerWrapper">
-        <div class="album-sidebar" id="albumSidebar">
-            <h3>Albums</h3>
-            <ul id="albumList" class="album-list"></ul>
-        </div>
-        <div class="player-container" id="playerContainer">
-            <div class="player-header">
-                <img src="images/seedhe-maut-logo.png" alt="Seedhe Maut Logo" class="logo">
+    <!-- Top App Navigation -->
+    <header class="top-nav">
+        <div class="nav-brand">
+            <img src="images/seedhe-maut-logo.png" alt="Seedhe Maut Logo" class="brand-logo">
+            <div class="brand-text">
+                <span class="brand-title">SEEDHE MAUT</span>
+                <span class="brand-badge">TBSM4L</span>
             </div>
-            <div class="music-card">
-                <div class="album-art" id="albumArtContainer">
-                    <img src="images/nanchaku-art.png" alt="Album Art" id="albumArt">
+        </div>
+
+        <div class="nav-search">
+            <i class="fas fa-search search-icon"></i>
+            <input type="search" id="searchInput" placeholder="Search track or feature (KR$NA, Stan, Faris...)" autocomplete="off">
+            <button id="clearSearch" class="clear-search-btn" aria-label="Clear Search" style="display: none;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="nav-actions">
+            <div class="live-status-pill">
+                <span class="live-pulse"></span>
+                <span id="listenerCount">42</span> listening now
+            </div>
+            <button id="shortcutsBtn" class="nav-icon-btn" title="Keyboard Shortcuts" aria-label="Keyboard Shortcuts">
+                <i class="fas fa-keyboard"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Player Dashboard -->
+    <main class="app-dashboard">
+        <!-- Sidebar: Albums & Navigation -->
+        <aside class="sidebar-panel">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-compact-disc"></i> Discography</h3>
+            </div>
+            <ul id="albumList" class="album-list">
+                <!-- Dynamically populated -->
+            </ul>
+
+            <div class="sidebar-footer">
+                <p class="creator-tag">Crafted for DHH by Mridul</p>
+                <div class="social-pills">
+                    <a href="https://instagram.com/mridul_pal_8" target="_blank" rel="noopener noreferrer" class="social-pill" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span>@mridul_pal_8</span>
+                    </a>
+                    <a href="https://github.com/mridulpal8" target="_blank" rel="noopener noreferrer" class="social-pill" title="GitHub">
+                        <i class="fab fa-github"></i>
+                        <span>@mridulpal8</span>
+                    </a>
                 </div>
-                <div class="track-info">
-                    <h2 id="trackTitle">Loading...</h2>
-                    <p id="albumName">Album Name</p>
-                </div>
-                <div class="progress-container">
-                    <div class="progress-bar" id="progressBar">
-                        <div class="progress" id="progress"></div>
+            </div>
+        </aside>
+
+        <!-- Center Stage: Player & Live Lyrics -->
+        <section class="player-stage">
+            <!-- Mode Switcher (Art vs Lyrics) -->
+            <div class="view-switch-tabs">
+                <button class="switch-tab active" id="tabArt" aria-label="Show Album Art">
+                    <i class="fas fa-record-vinyl"></i> Cover Art
+                </button>
+                <button class="switch-tab" id="tabLyrics" aria-label="Show Live Lyrics">
+                    <i class="fas fa-quote-right"></i> Live Lyrics <span class="badge-karaoke">SYNC</span>
+                </button>
+            </div>
+
+            <!-- Cover Art View -->
+            <div class="stage-view-art" id="stageViewArt">
+                <div class="art-visual-wrapper">
+                    <div class="vinyl-disc" id="vinylDisc"></div>
+                    <div class="album-art-card">
+                        <img src="images/nanchaku-art.png" alt="Cover Art" id="albumArt" class="art-img">
+                        <div class="playing-overlay-bars" id="visualizerBars">
+                            <span class="v-bar"></span>
+                            <span class="v-bar"></span>
+                            <span class="v-bar"></span>
+                            <span class="v-bar"></span>
+                            <span class="v-bar"></span>
+                        </div>
                     </div>
-                    <div class="time-display">
+                </div>
+            </div>
+
+            <!-- Live Lyrics View -->
+            <div class="stage-view-lyrics" id="stageViewLyrics" style="display: none;">
+                <div class="lyrics-header-bar">
+                    <span class="lyrics-hint"><i class="fas fa-info-circle"></i> Click any line to jump to that bar</span>
+                </div>
+                <div class="lyrics-scroll-box" id="lyricsBox">
+                    <!-- Populated dynamically with live highlighted lines -->
+                </div>
+            </div>
+
+            <!-- Metadata & Player Controls -->
+            <div class="player-controls-card">
+                <div class="track-identity">
+                    <div class="identity-text">
+                        <h1 id="trackTitle">Nanchaku</h1>
+                        <p id="trackArtist">Seedhe Maut ft. MC Stan</p>
+                    </div>
+                    <span id="albumBadge" class="album-badge">Lunch Break</span>
+                </div>
+
+                <!-- Scrubber / Timeline -->
+                <div class="scrubber-wrapper">
+                    <div class="progress-bar-container" id="progressBar">
+                        <div class="progress-fill" id="progress">
+                            <div class="progress-thumb"></div>
+                        </div>
+                    </div>
+                    <div class="time-meta">
                         <span id="currentTime">0:00</span>
                         <span id="totalTime">0:00</span>
                     </div>
                 </div>
-                <div class="listener-count">
-                    <span id="listenerCount">42</span> Listeners Right Now
+
+                <!-- Primary Controls -->
+                <div class="playback-controls">
+                    <button id="shuffleBtn" class="action-btn" title="Shuffle (S)" aria-label="Shuffle">
+                        <i class="fas fa-shuffle"></i>
+                    </button>
+                    <button id="prevBtn" class="action-btn skip-btn" title="Previous (P or Left Arrow)" aria-label="Previous">
+                        <i class="fas fa-backward-step"></i>
+                    </button>
+                    <button id="playPauseBtn" class="play-hero-btn" title="Play / Pause (Space)" aria-label="Play or Pause">
+                        <i class="fas fa-play" id="playIcon"></i>
+                    </button>
+                    <button id="nextBtn" class="action-btn skip-btn" title="Next (N or Right Arrow)" aria-label="Next">
+                        <i class="fas fa-forward-step"></i>
+                    </button>
+                    <button id="repeatBtn" class="action-btn" title="Repeat (R)" aria-label="Repeat">
+                        <i class="fas fa-repeat"></i>
+                    </button>
                 </div>
-                <div class="control-buttons">
-                    <button id="prevBtn" class="control-btn" aria-label="Previous Track"><i class="fas fa-step-backward"></i></button>
-                    <button id="playPauseBtn" class="control-btn play-pause" aria-label="Play/Pause"><i class="fas fa-play"></i></button>
-                    <button id="nextBtn" class="control-btn" aria-label="Next Track"><i class="fas fa-step-forward"></i></button>
+
+                <!-- Volume & Extra Tools -->
+                <div class="extra-controls-row">
+                    <button id="lyricsToggleQuick" class="mini-tool-btn" title="Toggle Lyrics (L)">
+                        <i class="fas fa-microphone-lines"></i> Lyrics
+                    </button>
+
+                    <div class="volume-control-box">
+                        <button id="muteBtn" class="volume-btn" aria-label="Mute or Unmute">
+                            <i class="fas fa-volume-high" id="volumeIcon"></i>
+                        </button>
+                        <div class="volume-slider-wrapper">
+                            <input type="range" id="volumeSlider" min="0" max="100" value="75" aria-label="Volume Slider">
+                        </div>
+                    </div>
                 </div>
-                <div class="volume-container">
-                    <i class="fas fa-volume-up" id="volumeIcon"></i>
-                    <input type="range" id="volumeSlider" min="0" max="100" value="70" aria-label="Volume">
+            </div>
+        </section>
+
+        <!-- Right Panel: Queue / Tracklist -->
+        <section class="queue-panel">
+            <div class="queue-header">
+                <div class="queue-title-wrap">
+                    <h3 id="currentAlbumTitle">All Tracks</h3>
+                    <span id="queueCount" class="queue-counter">37 songs</span>
                 </div>
-                <div class="playlist-container">
-                    <h3 id="currentAlbumTitle">Playlist</h3>
-                    <ul id="playlist" class="playlist"></ul>
-                </div>
+            </div>
+            <ul id="playlist" class="playlist-items">
+                <!-- Dynamically generated tracks -->
+            </ul>
+        </section>
+    </main>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div class="modal-backdrop" id="shortcutsModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3><i class="fas fa-keyboard"></i> Keyboard Shortcuts</h3>
+                <button class="modal-close-btn" id="closeShortcutsBtn" aria-label="Close Modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcut-row"><kbd>Space</kbd> <span>Play / Pause</span></div>
+                <div class="shortcut-row"><kbd>L</kbd> <span>Toggle Live Lyrics View</span></div>
+                <div class="shortcut-row"><kbd>S</kbd> <span>Toggle Shuffle</span></div>
+                <div class="shortcut-row"><kbd>R</kbd> <span>Cycle Repeat (Off / All / One)</span></div>
+                <div class="shortcut-row"><kbd>←</kbd> / <kbd>→</kbd> <span>Seek Backward / Forward 5s</span></div>
+                <div class="shortcut-row"><kbd>↑</kbd> / <kbd>↓</kbd> <span>Volume Up / Down</span></div>
+                <div class="shortcut-row"><kbd>M</kbd> <span>Mute / Unmute</span></div>
+                <div class="shortcut-row"><kbd>N</kbd> / <kbd>P</kbd> <span>Next / Previous Track</span></div>
             </div>
         </div>
     </div>
-    <footer class="site-footer">
-        <div class="social-links">
-            <a href="https://instagram.com/mridul_pal_8" target="_blank" class="social-link">
-                <i class="fab fa-instagram"></i>
-                <span>@mridul_pal_8</span>
-            </a>
-            <a href="https://github.com/mridulpal8" target="_blank" class="social-link">
-                <i class="fab fa-github"></i>
-                <span>@mridulpal8</span>
-            </a>
-        </div>
-    </footer>
 
+    <!-- Hidden native audio element -->
     <audio id="audioPlayer" preload="metadata"></audio>
+
+    <!-- Scripts -->
+    <script src="lyrics.js"></script>
     <script src="script.js"></script>
-    <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'921432b9ce5a135d',t:'MTc0MjEyNzU1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
 </body>
 </html>
