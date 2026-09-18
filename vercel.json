@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/", "destination": "/TBSM-main/index.html" },
+    { "source": "/(.*)", "destination": "/TBSM-main/$1" }
+  ]
+}
